@@ -17,10 +17,7 @@ export async function createClient() {
             cookiesToSet.forEach(({ name, value, options }) => {
               cookieStore.set(name, value, options);
             });
-          } catch {
-            // Cookie updates may not be allowed during Server Component rendering.
-            // A Proxy will handle session refresh when we add authentication.
-          }
+          } catch {}
         },
       },
     },
