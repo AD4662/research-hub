@@ -1,3 +1,5 @@
+import LogoutButton from "./LogoutButton";
+
 export default function Header() {
   return (
     <header className="min-h-20 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-4 bg-white">
@@ -19,6 +21,8 @@ export default function Header() {
         <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
           U
         </div>
+
+        <LogoutButton />
       </div>
     </header>
   );

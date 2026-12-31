@@ -1,30 +1,8 @@
 import StatCard from "@/components/StatCard";
 import ResearchCard from "@/components/ResearchCard";
 import SearchBar from "@/components/SearchBar";
-
-const researchData = [
-  {
-    id: 1,
-    title: "Artificial Intelligence",
-    category: "Technology",
-    description:
-      "Explore the evolution of artificial intelligence and its impact on modern technology.",
-  },
-  {
-    id: 2,
-    title: "Quantum Physics",
-    category: "Science",
-    description:
-      "Discover the fascinating world of quantum mechanics and the behavior of particles.",
-  },
-  {
-    id: 3,
-    title: "Space Exploration",
-    category: "Astronomy",
-    description:
-      "Learn about space missions, planets, galaxies and the future of space exploration.",
-  },
-];
+import ResearchList from "@/components/ResearchList";
+import { Suspense } from "react";
 
 export default function DashboardPage() {
   return (
@@ -83,7 +61,7 @@ export default function DashboardPage() {
           <button className="text-blue-600 font-semibold">View all</button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {/* <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {researchData.map((research) => (
             <ResearchCard
               key={research.id}
@@ -92,7 +70,15 @@ export default function DashboardPage() {
               description={research.description}
             />
           ))}
-        </div>
+        </div> */}
+
+        <section className="space-y-4">
+          <h2 className="text-xl font-semibold">Your Research Articles</h2>
+
+          <Suspense fallback={<p>Loading research articles...</p>}>
+            <ResearchList />
+          </Suspense>
+        </section>
       </section>
     </div>
   );

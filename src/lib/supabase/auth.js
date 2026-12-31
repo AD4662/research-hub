@@ -58,3 +58,24 @@ export async function loginWithEmail(email, password) {
     };
   }
 }
+
+export async function logoutUser() {
+  const supabase = createClient();
+
+  try {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      throw error;
+    }
+
+    return {
+      success: true,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: error.message,
+    };
+  }
+}

@@ -44,6 +44,13 @@ export default function Sidebar() {
         >
           Collections
         </Link>
+
+        <Link
+          href="/dashboard/create-research"
+          className="px-3 py-2 md:p-3 rounded-lg hover:bg-slate-800 text-sm"
+        >
+          Create Research
+        </Link>
       </nav>
     </aside>
   );
